@@ -1,0 +1,6 @@
+{
+  "name": "WhatsApp AI Agent Suite",
+  "description": "WhatsApp automated customer service agent powered by Gemini, featuring a full administrative dashboard, real-time simulated client messaging, performance metrics, and a downloadable Chrome Extension.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

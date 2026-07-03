@@ -1,0 +1,81 @@
+{
+  "entities": {
+    "settings": {
+      "title": "Settings",
+      "description": "WhatsApp AI Agent configurations",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "systemPrompt": { "type": "string" },
+        "autoResponseDelay": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "systemPrompt", "autoResponseDelay", "isActive"]
+    },
+    "chat": {
+      "title": "Chat",
+      "description": "WhatsApp contact or group conversation",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "contactName": { "type": "string" },
+        "lastMessageText": { "type": "string" },
+        "lastMessageTime": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["active", "pending", "resolved"] },
+        "aiEnabled": { "type": "boolean" },
+        "unreadCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "phoneNumber", "contactName", "lastMessageText", "lastMessageTime", "status", "aiEnabled"]
+    },
+    "message": {
+      "title": "Message",
+      "description": "Individual chat message logs",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "chatId": { "type": "string" },
+        "sender": { "type": "string", "enum": ["client", "ai", "agent"] },
+        "text": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["sent", "received", "failed"] }
+      },
+      "required": ["id", "chatId", "sender", "text", "timestamp", "status"]
+    },
+    "metric": {
+      "title": "Metric",
+      "description": "Daily metrics for dashboard and reports",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "date": { "type": "string" },
+        "totalIncoming": { "type": "number" },
+        "aiResponses": { "type": "number" },
+        "humanInterventions": { "type": "number" },
+        "avgResponseTime": { "type": "number" },
+        "satisfactionRate": { "type": "number" }
+      },
+      "required": ["id", "date", "totalIncoming", "aiResponses", "humanInterventions", "avgResponseTime", "satisfactionRate"]
+    }
+  },
+  "firestore": {
+    "/settings/{settingsId}": {
+      "schema": "settings",
+      "description": "Configuration document for the AI agent"
+    },
+    "/chats/{chatId}": {
+      "schema": "chat",
+      "description": "WhatsApp chat sessions"
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": "message",
+      "description": "WhatsApp messages for a specific chat"
+    },
+    "/metrics/{metricId}": {
+      "schema": "metric",
+      "description": "Performance and usage reports data"
+    }
+  }
+}
